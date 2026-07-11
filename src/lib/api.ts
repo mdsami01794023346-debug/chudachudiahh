@@ -734,7 +734,15 @@ export const api = {
       try {
         const live = await withTimeout(fetchApi("/home"), 4500, null);
         if (live && live.data) {
-          return live.data;
+          const d = live.data;
+          // Normalize newer kryzox API key names to what the Home page expects
+          return {
+            ...d,
+            mostFavoriteAnimes: d.mostFavoriteAnimes || d.mostFavorite || [],
+            completedAnimes: d.completedAnimes || d.justCompleted || [],
+            topUpcomingAnimes: d.topUpcomingAnimes || d.topUpcoming || [],
+            trending: d.trending || d.spotlight || [],
+          };
         }
       } catch (e) {
         console.error("Home API fetch failed, falling back to mock dataset:", e);
