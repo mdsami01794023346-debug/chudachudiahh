@@ -1022,8 +1022,8 @@ export const api = {
     const fetcher = async () => {
       try {
         const animeRef = ref(db, `animes/${id}`);
-        const snap = await get(animeRef);
-        if (snap.exists()) {
+        const snap = await withTimeout(get(animeRef), 2500, null);
+        if (snap && snap.exists && snap.exists()) {
           const val = snap.val();
           const mapped = {
             ...val,
@@ -1080,8 +1080,8 @@ export const api = {
     const fetcher = async () => {
       try {
         const episodesRef = ref(db, `episodes/${id}`);
-        const snap = await get(episodesRef);
-        if (snap.exists()) {
+        const snap = await withTimeout(get(episodesRef), 2500, null);
+        if (snap && snap.exists && snap.exists()) {
           const epsObj = snap.val();
           const eps = Object.values(epsObj).filter(Boolean).map((ep: any) => ({
             id: ep.id || `${id}-ep-${ep.number}`,
